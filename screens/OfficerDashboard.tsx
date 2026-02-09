@@ -21,7 +21,7 @@ const pendingLands = MOCK_LANDS.filter(l => l.status === 'Pending Verification')
 const handleLogout = () => {
 navigation.reset({
 index: 0,
-routes: [{ name: 'Login' }],
+routes: [{ name: 'Home' }],
 });
 };
 
@@ -34,6 +34,17 @@ rightAction={
 <Button title="Logout" onPress={handleLogout} variant="secondary" size="sm" />
 }
 />
+
+{/* Quick Navigation */}
+<View style={styles.quickNavContainer}>
+<TouchableOpacity
+style={styles.quickNavBtn}
+onPress={() => navigation.navigate('Payment')}
+>
+<Text style={styles.quickNavIcon}>💳</Text>
+<Text style={styles.quickNavText}>Payments</Text>
+</TouchableOpacity>
+</View>
 
 <View style={styles.tabContainer}>
 {(['dashboard', 'register', 'verify', 'transfer'] as const).map((tab) => (
@@ -142,6 +153,28 @@ const styles = StyleSheet.create({
 container: {
 flex: 1,
 backgroundColor: COLORS.lightGray,
+},
+quickNavContainer: {
+paddingHorizontal: SPACING.lg,
+paddingVertical: SPACING.md,
+backgroundColor: COLORS.primaryLighter,
+},
+quickNavBtn: {
+paddingVertical: SPACING.md,
+paddingHorizontal: SPACING.lg,
+backgroundColor: COLORS.white,
+borderRadius: 8,
+alignItems: 'center',
+justifyContent: 'center',
+},
+quickNavIcon: {
+fontSize: 24,
+marginBottom: SPACING.xs,
+},
+quickNavText: {
+fontSize: 12,
+fontWeight: '600',
+color: COLORS.primary,
 },
 tabContainer: {
 flexDirection: 'row',

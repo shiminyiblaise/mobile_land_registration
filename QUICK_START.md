@@ -2,7 +2,7 @@
 
 ## 🚀 Start the App
 
-The app is ready to run! Click the (top-right) to push this over-the-air update to your device.
+The app is ready to run! Click the **Deploy button** (top-right) to push this over-the-air update to your device.
 
 ## 📋 Login Instructions
 
@@ -11,21 +11,16 @@ Use **any password**. The role you select determines which dashboard you access:
 ### Admin Officer
 - Email: `admin@landregistry.gov`
 - Access: System overview, all properties, audit logs
-just for testing remember to replace with the real user email
-
 
 ### Land Officer  
 - Email: `john.smith@landregistry.gov`
 - Access: Register lands, verify ownership, process transfers
-just for testing remember to replace with the real user email
-
 
 ### Land Owner
 - Email: `robert.johnson@email.com`
 - Access: View your properties, transfer ownership, transaction history
-just for testing remember to replace with the real user email
 
-##  What You Can Do
+## 🎯 What You Can Do
 
 ### Admin Dashboard
 - View system statistics
@@ -85,4 +80,4 @@ All mock data is centralized in `services/mockData.ts`:
 4. Add real document upload functionality
 5. Implement authentication with your server
 
-Happy building! 🚀
+Happy building! 

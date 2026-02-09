@@ -23,7 +23,7 @@ const owner = MOCK_OWNERS.find(o => o.id === user?.id);
 const handleLogout = () => {
 navigation.reset({
 index: 0,
-routes: [{ name: 'Login' }],
+routes: [{ name: 'Home' }],
 });
 };
 
@@ -36,6 +36,17 @@ rightAction={
 <Button title="Logout" onPress={handleLogout} variant="secondary" size="sm" />
 }
 />
+
+{/* Quick Navigation */}
+<View style={styles.quickNavContainer}>
+<TouchableOpacity
+style={styles.quickNavBtn}
+onPress={() => navigation.navigate('Payment')}
+>
+<Text style={styles.quickNavIcon}>💳</Text>
+<Text style={styles.quickNavText}>Payments</Text>
+</TouchableOpacity>
+</View>
 
 <View style={styles.tabContainer}>
 {(['properties', 'transfer', 'history'] as const).map((tab) => (
@@ -87,7 +98,7 @@ style={styles.propertyItem}
 <Text style={styles.propertyId}>{land.id}</Text>
 <Text style={styles.propertyLocation}>{land.location}</Text>
 </View>
-<StatusBadge status={land.status} />
+<StatusBadge status={land.status === 'Registered' ? 'Registered' : 'Pending Verification'} />
 </View>
 <View style={styles.propertyDetails}>
 <Text style={styles.propertyMeta}>Area: {land.area} {land.areaUnit}</Text>
@@ -135,6 +146,28 @@ const styles = StyleSheet.create({
 container: {
 flex: 1,
 backgroundColor: COLORS.lightGray,
+},
+quickNavContainer: {
+paddingHorizontal: SPACING.lg,
+paddingVertical: SPACING.md,
+backgroundColor: COLORS.primaryLighter,
+},
+quickNavBtn: {
+paddingVertical: SPACING.md,
+paddingHorizontal: SPACING.lg,
+backgroundColor: COLORS.white,
+borderRadius: 8,
+alignItems: 'center',
+justifyContent: 'center',
+},
+quickNavIcon: {
+fontSize: 24,
+marginBottom: SPACING.xs,
+},
+quickNavText: {
+fontSize: 12,
+fontWeight: '600',
+color: COLORS.primary,
 },
 tabContainer: {
 flexDirection: 'row',

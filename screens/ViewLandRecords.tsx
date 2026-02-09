@@ -186,4 +186,3 @@ color: COLORS.textSecondary,
 fontWeight: '500',
 },
 });
-

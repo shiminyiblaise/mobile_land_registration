@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, FlatList } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { COLORS, SPACING } from '../lib/theme';
 import Header from '../components/Header';
@@ -24,7 +24,7 @@ const pendingLands = MOCK_LANDS.filter(l => l.status === 'Pending Verification')
 const handleLogout = () => {
 navigation.reset({
 index: 0,
-routes: [{ name: 'Login' }],
+routes: [{ name: 'Home' }],
 });
 };
 
@@ -37,6 +37,24 @@ rightAction={
 <Button title="Logout" onPress={handleLogout} variant="secondary" size="sm" />
 }
 />
+
+{/* Quick Navigation Menu */}
+<View style={styles.quickNavContainer}>
+<TouchableOpacity
+style={styles.quickNavBtn}
+onPress={() => navigation.navigate('Payment')}
+>
+<Text style={styles.quickNavIcon}>💳</Text>
+<Text style={styles.quickNavText}>Payments</Text>
+</TouchableOpacity>
+<TouchableOpacity
+style={styles.quickNavBtn}
+onPress={() => navigation.navigate('AdsDashboard')}
+>
+<Text style={styles.quickNavIcon}>📢</Text>
+<Text style={styles.quickNavText}>Ads</Text>
+</TouchableOpacity>
+</View>
 
 <View style={styles.tabContainer}>
 {(['overview', 'lands', 'audit'] as const).map((tab) => (
@@ -97,7 +115,7 @@ onPress={() => setActiveTab(tab)}
 <Text style={styles.landId}>{land.id}</Text>
 <Text style={styles.landLocation}>{land.location}</Text>
 </View>
-<StatusBadge status={land.status} />
+<StatusBadge status={land.status === 'Registered' ? 'Registered' : 'Pending Verification'} />
 </View>
 </Card>
 ))}
@@ -124,6 +142,31 @@ const styles = StyleSheet.create({
 container: {
 flex: 1,
 backgroundColor: COLORS.lightGray,
+},
+quickNavContainer: {
+flexDirection: 'row',
+paddingHorizontal: SPACING.lg,
+paddingVertical: SPACING.md,
+gap: SPACING.md,
+backgroundColor: COLORS.primaryLighter,
+},
+quickNavBtn: {
+flex: 1,
+paddingVertical: SPACING.md,
+paddingHorizontal: SPACING.lg,
+backgroundColor: COLORS.white,
+borderRadius: 8,
+alignItems: 'center',
+justifyContent: 'center',
+},
+quickNavIcon: {
+fontSize: 24,
+marginBottom: SPACING.xs,
+},
+quickNavText: {
+fontSize: 12,
+fontWeight: '600',
+color: COLORS.primary,
 },
 tabContainer: {
 flexDirection: 'row',
